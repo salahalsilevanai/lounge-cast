@@ -1,4 +1,4 @@
-# Site block for the shared Caddy instance on the "web" Docker network.
+# Site block for lounge-cast. Import it from the main Caddy config: import /srv/lounge-cast/Caddyfile
 # Caddy's reverse_proxy passes WebSocket upgrades through automatically.
 osntogetherextention.alsilevanai.com {
 	encode gzip
