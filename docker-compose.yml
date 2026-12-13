@@ -1,13 +1,23 @@
 services:
-   lounge-cast:
-     build: ./server
-     container_name: lounge-cast
-     restart: unless-stopped
-     expose: ["3000"]
-     networks: [web]
-     healthcheck:
-       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/socket.io/?EIO=4&transport=polling"]
-       interval: 30s
- networks:
-   web:
-     external: true
+  lounge-cast:
+    build: ./server
+    image: lounge-cast-server:latest
+    container_name: lounge-cast
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+    # No host port: Caddy reaches it over the "web" network as lounge-cast:3000
+    expose:
+      - "3000"
+    networks:
+      - web
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('net').connect(3000,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  web:
+    external: true

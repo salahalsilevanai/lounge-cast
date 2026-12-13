@@ -1,0 +1,14 @@
+# Site block for the shared Caddy instance on the "web" Docker network.
+# Caddy's reverse_proxy passes WebSocket upgrades through automatically.
+osntogetherextention.alsilevanai.com {
+	encode gzip
+
+	reverse_proxy lounge-cast:3000 {
+		# Don't buffer: push frames to clients immediately
+		flush_interval -1
+		# Allow long-lived WebSocket sessions
+		stream_timeout 24h
+		# Keep existing WebSocket connections alive across Caddy config reloads
+		stream_close_delay 5m
+	}
+}

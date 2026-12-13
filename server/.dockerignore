@@ -1,0 +1,6 @@
+node_modules
+temp
+ecosystem.config.js
+.git*
+Dockerfile
+.dockerignore
